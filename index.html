@@ -59,4 +59,542 @@
           <div class="grid grid-cols-5 gap-1.5 mt-2.5">
             <button type="button" data-add="100" class="quick-add bg-slate-100 active:bg-slate-200 border border-slate-200 text-slate-800 font-bold text-xs py-2 rounded-lg">+100</button>
             <button type="button" data-add="200" class="quick-add bg-slate-100 active:bg-slate-200 border border-slate-200 text-slate-800 font-bold text-xs py-2 rounded-lg">+200</button>
-            <button type="button" data-add="500" class="quick-add bg-slate-100 active:bg-slate-200 border border-slate-200 text-slate-800 font-bold text-xs py-2 rounded-lg">+500</
+            <button type="button" data-add="500" class="quick-add bg-slate-100 active:bg-slate-200 border border-slate-200 text-slate-800 font-bold text-xs py-2 rounded-lg">+500</button>
+            <button type="button" data-add="1000" class="quick-add bg-slate-100 active:bg-slate-200 border border-slate-200 text-slate-800 font-bold text-xs py-2 rounded-lg">+1000</button>
+            <button id="btn-clear-amount" type="button" class="bg-rose-50 active:bg-rose-100 border border-rose-200 text-rose-700 font-bold text-xs py-2 rounded-lg">Clear</button>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2 shadow-xs">
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-slate-700 leading-tight">TIME <span class="font-normal text-slate-400">(Optional)</span></div>
+            <div class="text-[10px] text-slate-400 leading-tight">Blank = current time</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <div class="flex items-center border border-slate-300 rounded-xl bg-slate-50 px-2 py-1">
+              <input id="input-hh" type="text" inputmode="numeric" maxlength="2" placeholder="HH" class="w-8 text-center font-mono text-base font-bold bg-transparent text-slate-800 focus:outline-none" />
+              <span class="font-bold text-slate-400 mx-0.5">:</span>
+              <input id="input-mm" type="text" inputmode="numeric" maxlength="2" placeholder="MM" class="w-8 text-center font-mono text-base font-bold bg-transparent text-slate-800 focus:outline-none" />
+            </div>
+            <div class="flex flex-col gap-1">
+              <button id="btn-am" type="button" class="px-2.5 py-0.5 text-[11px] font-bold rounded border border-slate-300 bg-white text-slate-600">AM</button>
+              <button id="btn-pm" type="button" class="px-2.5 py-0.5 text-[11px] font-bold rounded border border-slate-300 bg-white text-slate-600">PM</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-main-submit" type="button" class="w-full py-3.5 bg-slate-900 active:bg-slate-800 text-white rounded-2xl text-lg font-extrabold flex items-center justify-center gap-2 shadow-md transition-transform active:scale-[0.99]">
+          <span>पेमेंट दर्ज करें</span><span class="text-emerald-400 text-xl">✓</span>
+        </button>
+
+        <div class="pt-0.5">
+          <div class="flex items-center justify-between text-[11px] mb-1.5 px-0.5">
+            <span class="font-bold text-slate-500 uppercase tracking-wider">PAYMENT MODE</span>
+            <span id="mode-indicator" class="text-slate-400 font-medium">Default: UPI / Paytm</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="btn-mode-upi" type="button" class="py-3 px-2 rounded-xl font-extrabold text-sm border-2 border-indigo-600 bg-indigo-600 text-white shadow-xs transition-colors">UPI / Paytm</button>
+            <button id="btn-mode-card" type="button" class="py-3 px-2 rounded-xl font-extrabold text-sm border-2 border-slate-300 bg-white text-slate-700 transition-colors">Card</button>
+          </div>
+        </div>
+
+        <div id="last-entry-strip" class="bg-white border border-slate-200 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
+          <span id="last-entry-text" class="text-slate-500 truncate">No entries yet today</span>
+          <button id="btn-goto-logbook" type="button" class="text-indigo-600 font-bold shrink-0 ml-2">Logbook →</button>
+        </div>
+      </div>
+    </main>
+
+    <section id="view-logbook" class="hidden flex-1 flex flex-col p-3 gap-2.5">
+      <div class="grid grid-cols-4 bg-white border border-slate-200 rounded-xl p-1 gap-1 shadow-xs">
+        <button type="button" data-filter="today" class="filter-btn py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white">Today</button>
+        <button type="button" data-filter="yesterday" class="filter-btn py-1.5 rounded-lg text-xs font-semibold text-slate-600">Yesterday</button>
+        <button type="button" data-filter="all" class="filter-btn py-1.5 rounded-lg text-xs font-semibold text-slate-600">All</button>
+        <button type="button" data-filter="date" class="filter-btn py-1.5 rounded-lg text-xs font-semibold text-slate-600">Date</button>
+      </div>
+
+      <div id="custom-date-wrap" class="hidden bg-white border border-slate-200 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+        <span class="text-xs font-bold text-slate-600">Select Date:</span>
+        <input id="input-filter-date" type="date" class="border border-slate-300 rounded-lg px-2 py-1 text-xs font-bold text-slate-800 bg-slate-50" />
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-xl px-3 py-1.5 flex items-center justify-between gap-2">
+        <span class="text-xs font-semibold text-slate-500 shrink-0">Filter Staff:</span>
+        <select id="filter-staff" class="flex-1 bg-transparent text-xs font-bold text-slate-800 text-right focus:outline-none truncate">
+          <option value="ALL">All Staff (सभी स्टाफ)</option>
+        </select>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs flex flex-col">
+        <div id="entries-list" class="divide-y divide-slate-100"></div>
+        <div id="show-all-wrap" class="hidden p-2.5 border-t border-slate-100 bg-slate-50/70">
+          <button id="btn-toggle-show-all" type="button" class="w-full py-2 bg-white border border-slate-300 rounded-xl text-xs font-bold text-slate-800 active:bg-slate-100">सभी दिखाएं</button>
+        </div>
+      </div>
+
+      <div class="mt-auto bg-slate-900 text-white rounded-2xl p-3.5 shadow-md flex flex-col gap-2.5">
+        <div class="flex items-baseline justify-between border-b border-slate-800 pb-2">
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Total</div>
+            <div id="summary-range-label" class="text-[11px] text-slate-400">Today</div>
+          </div>
+          <div class="text-right">
+            <div id="total-all" class="text-2xl font-black text-white">₹ 0</div>
+            <div id="total-count" class="text-[11px] text-slate-400">0 entries</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-2.5">
+            <div class="text-[11px] font-bold text-indigo-300">UPI / Paytm Total</div>
+            <div id="total-upi" class="text-base font-extrabold text-white mt-0.5">₹ 0</div>
+          </div>
+          <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-2.5">
+            <div class="text-[11px] font-bold text-amber-300">Card Total</div>
+            <div id="total-card" class="text-base font-extrabold text-white mt-0.5">₹ 0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="modal-staff" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-end sm:items-center justify-center p-3">
+    <div class="bg-white w-full max-w-[400px] rounded-2xl p-4 shadow-2xl flex flex-col gap-3">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+        <h2 class="text-sm font-extrabold text-slate-900">Manage Staff (स्टाफ जोड़ें / हटाएं)</h2>
+        <button id="btn-close-staff" type="button" class="text-slate-400 hover:text-slate-700 text-lg font-bold px-2">✕</button>
+      </div>
+      <div class="flex gap-2">
+        <input id="input-new-staff" type="text" placeholder="Enter staff name..." class="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold focus:outline-none focus:border-indigo-500" />
+        <button id="btn-add-staff" type="button" class="bg-indigo-600 active:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-xl shrink-0">Add</button>
+      </div>
+      <div id="staff-manage-list" class="max-h-52 overflow-y-auto divide-y divide-slate-100 border border-slate-100 rounded-xl"></div>
+    </div>
+  </div>
+
+  <div id="modal-edit" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-end sm:items-center justify-center p-3">
+    <div class="bg-white w-full max-w-[400px] rounded-2xl p-4 shadow-2xl flex flex-col gap-3">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+        <h2 class="text-sm font-extrabold text-slate-900">Edit Entry</h2>
+        <button id="btn-close-edit" type="button" class="text-slate-400 hover:text-slate-700 text-lg font-bold px-2">✕</button>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">Amount (₹)</label>
+        <input id="edit-amount" type="number" inputmode="decimal" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-lg font-extrabold" />
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Mode</label>
+          <select id="edit-mode" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-bold bg-white">
+            <option value="UPI / Paytm">UPI / Paytm</option>
+            <option value="Card">Card</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Time</label>
+          <input id="edit-time" type="text" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-bold" />
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">Staff</label>
+        <select id="edit-staff" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-bold bg-white"></select>
+      </div>
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <button id="btn-delete-entry" type="button" class="bg-rose-50 text-rose-700 border border-rose-200 font-bold text-xs px-3.5 py-2.5 rounded-xl">Delete</button>
+        <button id="btn-save-edit" type="button" class="flex-1 bg-indigo-600 text-white font-bold text-xs py-2.5 rounded-xl">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed top-14 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg border border-slate-700 whitespace-nowrap"></div>
+
+  <script>
+    (function () {
+      const STORAGE_ENTRIES = 'paylogbook_entries_v2';
+      const STORAGE_STAFF = 'paylogbook_staff_v2';
+      const STORAGE_LAST_STAFF = 'paylogbook_last_staff_v2';
+
+      let entries = JSON.parse(localStorage.getItem(STORAGE_ENTRIES) || '[]');
+      let staffList = JSON.parse(localStorage.getItem(STORAGE_STAFF) || '[]');
+      let lastStaff = localStorage.getItem(STORAGE_LAST_STAFF) || '';
+
+      let selectedMode = 'UPI / Paytm';
+      let selectedAmPm = '';
+      let currentFilter = 'today';
+      let customFilterDate = '';
+      let filterStaffVal = 'ALL';
+      let showAllRows = false;
+      let editingId = null;
+
+      const liveDateEl = document.getElementById('live-date');
+      const liveClockEl = document.getElementById('live-clock');
+      const todayBadgeEl = document.getElementById('today-badge');
+      const tabEntryBtn = document.getElementById('tab-entry');
+      const tabLogbookBtn = document.getElementById('tab-logbook');
+      const viewEntry = document.getElementById('view-entry');
+      const viewLogbook = document.getElementById('view-logbook');
+      const selectStaff = document.getElementById('select-staff');
+      const inputAmount = document.getElementById('input-amount');
+      const btnQuickSubmit = document.getElementById('btn-quick-submit');
+      const btnMainSubmit = document.getElementById('btn-main-submit');
+      const btnClearAmount = document.getElementById('btn-clear-amount');
+      const inputHh = document.getElementById('input-hh');
+      const inputMm = document.getElementById('input-mm');
+      const btnAm = document.getElementById('btn-am');
+      const btnPm = document.getElementById('btn-pm');
+      const btnModeUpi = document.getElementById('btn-mode-upi');
+      const btnModeCard = document.getElementById('btn-mode-card');
+      const modeIndicator = document.getElementById('mode-indicator');
+      const lastEntryText = document.getElementById('last-entry-text');
+      const btnGotoLogbook = document.getElementById('btn-goto-logbook');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const customDateWrap = document.getElementById('custom-date-wrap');
+      const inputFilterDate = document.getElementById('input-filter-date');
+      const filterStaffSelect = document.getElementById('filter-staff');
+      const entriesListEl = document.getElementById('entries-list');
+      const showAllWrap = document.getElementById('show-all-wrap');
+      const btnToggleShowAll = document.getElementById('btn-toggle-show-all');
+      const summaryRangeLabel = document.getElementById('summary-range-label');
+      const totalAllEl = document.getElementById('total-all');
+      const totalCountEl = document.getElementById('total-count');
+      const totalUpiEl = document.getElementById('total-upi');
+      const totalCardEl = document.getElementById('total-card');
+      const modalStaff = document.getElementById('modal-staff');
+      const btnOpenStaff = document.getElementById('btn-open-staff');
+      const btnCloseStaff = document.getElementById('btn-close-staff');
+      const inputNewStaff = document.getElementById('input-new-staff');
+      const btnAddStaff = document.getElementById('btn-add-staff');
+      const staffManageList = document.getElementById('staff-manage-list');
+      const modalEdit = document.getElementById('modal-edit');
+      const btnCloseEdit = document.getElementById('btn-close-edit');
+      const editAmount = document.getElementById('edit-amount');
+      const editMode = document.getElementById('edit-mode');
+      const editTime = document.getElementById('edit-time');
+      const editStaff = document.getElementById('edit-staff');
+      const btnDeleteEntry = document.getElementById('btn-delete-entry');
+      const btnSaveEdit = document.getElementById('btn-save-edit');
+      const toastEl = document.getElementById('toast');
+
+      function getLocalDateKey(dateObj = new Date()) {
+        return `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}-${String(dateObj.getDate()).padStart(2, '0')}`;
+      }
+      function formatDisplayTime(dateObj = new Date()) {
+        let h = dateObj.getHours();
+        const m = String(dateObj.getMinutes()).padStart(2, '0');
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        return `${h}:${m} ${ampm}`;
+      }
+      function updateClock() {
+        const now = new Date();
+        const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        liveDateEl.textContent = `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]}, ${now.getFullYear()}`;
+        liveClockEl.textContent = formatDisplayTime(now);
+      }
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.add('hidden'), 2000);
+      }
+      function formatINR(num) {
+        return '₹ ' + Number(num || 0).toLocaleString('en-IN');
+      }
+      function saveState() {
+        localStorage.setItem(STORAGE_ENTRIES, JSON.stringify(entries));
+        localStorage.setItem(STORAGE_STAFF, JSON.stringify(staffList));
+        localStorage.setItem(STORAGE_LAST_STAFF, lastStaff);
+      }
+      function renderStaffDropdowns() {
+        selectStaff.innerHTML = '';
+        if (staffList.length === 0) {
+          selectStaff.innerHTML = '<option value="">No Staff Added</option>';
+        } else {
+          selectStaff.innerHTML = '<option value="">Select Staff</option>';
+          staffList.forEach(name => {
+            const opt = document.createElement('option');
+            opt.value = name;
+            opt.textContent = name;
+            selectStaff.appendChild(opt);
+          });
+          if (lastStaff && staffList.includes(lastStaff)) selectStaff.value = lastStaff;
+        }
+        const prevFilter = filterStaffSelect.value;
+        filterStaffSelect.innerHTML = '<option value="ALL">All Staff (सभी स्टाफ)</option>';
+        staffList.forEach(name => {
+          const opt = document.createElement('option');
+          opt.value = name;
+          opt.textContent = name;
+          filterStaffSelect.appendChild(opt);
+        });
+        if ([...filterStaffSelect.options].some(o => o.value === prevFilter)) filterStaffSelect.value = prevFilter;
+      }
+      function renderStaffManageList() {
+        staffManageList.innerHTML = '';
+        if (staffList.length === 0) {
+          staffManageList.innerHTML = '<div class="p-3 text-xs text-slate-400 text-center">No staff added yet.</div>';
+          return;
+        }
+        staffList.forEach((name, idx) => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between px-3 py-2 text-xs';
+          row.innerHTML = `<span class="font-bold text-slate-800">${name}</span><button type="button" data-idx="${idx}" class="btn-del-staff text-rose-600 font-bold px-2 py-1 rounded hover:bg-rose-50">Remove</button>`;
+          staffManageList.appendChild(row);
+        });
+        staffManageList.querySelectorAll('.btn-del-staff').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.idx);
+            const removed = staffList[idx];
+            staffList.splice(idx, 1);
+            if (lastStaff === removed) lastStaff = staffList[0] || '';
+            saveState(); renderStaffDropdowns(); renderStaffManageList();
+          });
+        });
+      }
+      function setMode(mode) {
+        selectedMode = mode;
+        if (mode === 'UPI / Paytm') {
+          btnModeUpi.className = 'py-3 px-2 rounded-xl font-extrabold text-sm border-2 border-indigo-600 bg-indigo-600 text-white shadow-xs transition-colors';
+          btnModeCard.className = 'py-3 px-2 rounded-xl font-extrabold text-sm border-2 border-slate-300 bg-white text-slate-700 transition-colors';
+          modeIndicator.textContent = 'Default: UPI / Paytm';
+        } else {
+          btnModeCard.className = 'py-3 px-2 rounded-xl font-extrabold text-sm border-2 border-amber-500 bg-amber-500 text-white shadow-xs transition-colors';
+          btnModeUpi.className = 'py-3 px-2 rounded-xl font-extrabold text-sm border-2 border-slate-300 bg-white text-slate-700 transition-colors';
+          modeIndicator.textContent = 'Selected: Card';
+        }
+      }
+      function updateAmPmButtons() {
+        btnAm.className = selectedAmPm === 'AM' ? 'px-2.5 py-0.5 text-[11px] font-bold rounded border border-indigo-600 bg-indigo-600 text-white' : 'px-2.5 py-0.5 text-[11px] font-bold rounded border border-slate-300 bg-white text-slate-600';
+        btnPm.className = selectedAmPm === 'PM' ? 'px-2.5 py-0.5 text-[11px] font-bold rounded border border-indigo-600 bg-indigo-600 text-white' : 'px-2.5 py-0.5 text-[11px] font-bold rounded border border-slate-300 bg-white text-slate-600';
+      }
+      function resolveEntryTime() {
+        const now = new Date();
+        const rawHh = inputHh.value.trim();
+        const rawMm = inputMm.value.trim();
+        if (!rawHh && !rawMm) return formatDisplayTime(now);
+        let h = parseInt(rawHh, 10);
+        let m = parseInt(rawMm || '0', 10);
+        if (isNaN(h) || h < 1 || h > 12) h = now.getHours() % 12 || 12;
+        if (isNaN(m) || m < 0 || m > 59) m = 0;
+        const autoAmPm = now.getHours() >= 12 ? 'PM' : 'AM';
+        return `${h}:${String(m).padStart(2, '0')} ${selectedAmPm || autoAmPm}`;
+      }
+      function handleSubmitPayment() {
+        const amt = parseFloat(inputAmount.value);
+        if (isNaN(amt) || amt <= 0) {
+          showToast('कृपया सही राशि दर्ज करें');
+          inputAmount.focus();
+          return;
+        }
+        const now = new Date();
+        const chosenStaff = selectStaff.value || '';
+        if (chosenStaff) lastStaff = chosenStaff;
+        const entry = {
+          id: Date.now().toString(),
+          amount: amt,
+          mode: selectedMode,
+          time: resolveEntryTime(),
+          dateKey: getLocalDateKey(now),
+          staff: chosenStaff,
+          createdAt: now.toISOString()
+        };
+        entries.unshift(entry);
+        saveState();
+        inputAmount.value = '';
+        inputHh.value = '';
+        inputMm.value = '';
+        selectedAmPm = '';
+        updateAmPmButtons();
+        setMode('UPI / Paytm');
+        updateTopSummary();
+        showToast(`✓ ${formatINR(amt)} (${entry.mode}) दर्ज हो गया`);
+      }
+      function updateTopSummary() {
+        const todayKey = getLocalDateKey(new Date());
+        const todayEntries = entries.filter(e => e.dateKey === todayKey);
+        todayBadgeEl.textContent = todayEntries.length;
+        if (todayEntries.length > 0) {
+          const latest = todayEntries[0];
+          lastEntryText.textContent = `Last: ${formatINR(latest.amount)} (${latest.mode}) · ${latest.time}`;
+        } else {
+          lastEntryText.textContent = 'No entries yet today';
+        }
+      }
+      function getFilteredEntries() {
+        const now = new Date();
+        const todayKey = getLocalDateKey(now);
+        const yest = new Date(now);
+        yest.setDate(yest.getDate() - 1);
+        const yesterdayKey = getLocalDateKey(yest);
+        return entries.filter(e => {
+          if (currentFilter === 'today' && e.dateKey !== todayKey) return false;
+          if (currentFilter === 'yesterday' && e.dateKey !== yesterdayKey) return false;
+          if (currentFilter === 'date' && customFilterDate && e.dateKey !== customFilterDate) return false;
+          if (filterStaffVal !== 'ALL' && e.staff !== filterStaffVal) return false;
+          return true;
+        });
+      }
+      function renderLogbook() {
+        const filtered = getFilteredEntries();
+        const limit = 6;
+        const visible = showAllRows ? filtered : filtered.slice(0, limit);
+        entriesListEl.innerHTML = '';
+        if (filtered.length === 0) {
+          entriesListEl.innerHTML = '<div class="p-6 text-center text-xs text-slate-400 font-medium">No payment entries found.</div>';
+        } else {
+          visible.forEach(item => {
+            const modeClass = item.mode === 'Card' ? 'text-amber-600' : 'text-indigo-600';
+            const row = document.createElement('button');
+            row.type = 'button';
+            row.className = 'w-full px-3.5 py-2.5 flex items-center justify-between text-left active:bg-slate-50 transition-colors';
+            row.innerHTML = `
+              <div class="flex items-start gap-2 min-w-0">
+                <span class="text-slate-400 font-bold text-sm mt-0.5">&gt;</span>
+                <div class="min-w-0">
+                  <div class="text-base font-extrabold text-slate-900 whitespace-nowrap leading-tight">${formatINR(item.amount)}</div>
+                  <div class="text-[11px] font-bold ${modeClass} leading-tight mt-0.5">${item.mode}</div>
+                </div>
+              </div>
+              <div class="text-xs font-mono font-semibold text-slate-500 shrink-0 ml-2">${item.time}</div>
+            `;
+            row.addEventListener('click', () => openEditModal(item));
+            entriesListEl.appendChild(row);
+          });
+        }
+        if (filtered.length > limit) {
+          showAllWrap.classList.remove('hidden');
+          btnToggleShowAll.textContent = showAllRows ? 'कम दिखाएं (Show Less)' : `सभी दिखाएं (${filtered.length})`;
+        } else {
+          showAllWrap.classList.add('hidden');
+        }
+        let sumAll = 0, sumUpi = 0, sumCard = 0;
+        filtered.forEach(e => {
+          const val = Number(e.amount) || 0;
+          sumAll += val;
+          if (e.mode === 'Card') sumCard += val;
+          else sumUpi += val;
+        });
+        totalAllEl.textContent = formatINR(sumAll);
+        totalCountEl.textContent = `${filtered.length} entries`;
+        totalUpiEl.textContent = formatINR(sumUpi);
+        totalCardEl.textContent = formatINR(sumCard);
+        summaryRangeLabel.textContent = currentFilter === 'today' ? 'Today' : currentFilter === 'yesterday' ? 'Yesterday' : currentFilter === 'all' ? 'All Records' : (customFilterDate || 'Selected Date');
+      }
+      function switchTab(tab) {
+        if (tab === 'entry') {
+          viewEntry.classList.remove('hidden');
+          viewLogbook.classList.add('hidden');
+          tabEntryBtn.className = 'py-1.5 px-2 text-xs font-bold text-indigo-700 border-b-2 border-indigo-600 bg-indigo-50/40 text-center truncate';
+          tabLogbookBtn.className = 'py-1.5 px-2 text-xs font-semibold text-slate-500 border-b-2 border-transparent text-center flex items-center justify-center gap-1.5 truncate';
+        } else {
+          viewEntry.classList.add('hidden');
+          viewLogbook.classList.remove('hidden');
+          tabLogbookBtn.className = 'py-1.5 px-2 text-xs font-bold text-indigo-700 border-b-2 border-indigo-600 bg-indigo-50/40 text-center flex items-center justify-center gap-1.5 truncate';
+          tabEntryBtn.className = 'py-1.5 px-2 text-xs font-semibold text-slate-500 border-b-2 border-transparent text-center truncate';
+          renderLogbook();
+        }
+      }
+      function openEditModal(item) {
+        editingId = item.id;
+        editAmount.value = item.amount;
+        editMode.value = item.mode;
+        editTime.value = item.time;
+        editStaff.innerHTML = '<option value="">None</option>';
+        staffList.forEach(name => {
+          const opt = document.createElement('option');
+          opt.value = name;
+          opt.textContent = name;
+          editStaff.appendChild(opt);
+        });
+        editStaff.value = item.staff || '';
+        modalEdit.classList.remove('hidden');
+      }
+
+      tabEntryBtn.addEventListener('click', () => switchTab('entry'));
+      tabLogbookBtn.addEventListener('click', () => switchTab('logbook'));
+      btnGotoLogbook.addEventListener('click', () => switchTab('logbook'));
+      selectStaff.addEventListener('change', () => { lastStaff = selectStaff.value; saveState(); });
+      document.querySelectorAll('.quick-add').forEach(btn => {
+        btn.addEventListener('click', () => { inputAmount.value = (parseFloat(inputAmount.value) || 0) + Number(btn.dataset.add); });
+      });
+      btnClearAmount.addEventListener('click', () => { inputAmount.value = ''; inputAmount.focus(); });
+      inputHh.addEventListener('input', () => {
+        inputHh.value = inputHh.value.replace(/\D/g, '').slice(0, 2);
+        if (inputHh.value.length === 2) { inputMm.focus(); inputMm.select(); }
+      });
+      inputMm.addEventListener('input', () => { inputMm.value = inputMm.value.replace(/\D/g, '').slice(0, 2); });
+      inputMm.addEventListener('keydown', (e) => { if (e.key === 'Backspace' && inputMm.value === '') inputHh.focus(); });
+      btnAm.addEventListener('click', () => { selectedAmPm = selectedAmPm === 'AM' ? '' : 'AM'; updateAmPmButtons(); });
+      btnPm.addEventListener('click', () => { selectedAmPm = selectedAmPm === 'PM' ? '' : 'PM'; updateAmPmButtons(); });
+      btnModeUpi.addEventListener('click', () => setMode('UPI / Paytm'));
+      btnModeCard.addEventListener('click', () => setMode('Card'));
+      btnQuickSubmit.addEventListener('click', handleSubmitPayment);
+      btnMainSubmit.addEventListener('click', handleSubmitPayment);
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.dataset.filter;
+          showAllRows = false;
+          filterBtns.forEach(b => {
+            b.className = b === btn ? 'filter-btn py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white' : 'filter-btn py-1.5 rounded-lg text-xs font-semibold text-slate-600';
+          });
+          if (currentFilter === 'date') {
+            customDateWrap.classList.remove('hidden');
+            if (!customFilterDate) { customFilterDate = getLocalDateKey(new Date()); inputFilterDate.value = customFilterDate; }
+          } else {
+            customDateWrap.classList.add('hidden');
+          }
+          renderLogbook();
+        });
+      });
+      inputFilterDate.addEventListener('change', () => { customFilterDate = inputFilterDate.value; showAllRows = false; renderLogbook(); });
+      filterStaffSelect.addEventListener('change', () => { filterStaffVal = filterStaffSelect.value; showAllRows = false; renderLogbook(); });
+      btnToggleShowAll.addEventListener('click', () => { showAllRows = !showAllRows; renderLogbook(); });
+
+      btnOpenStaff.addEventListener('click', () => { renderStaffManageList(); modalStaff.classList.remove('hidden'); });
+      btnCloseStaff.addEventListener('click', () => modalStaff.classList.add('hidden'));
+      btnAddStaff.addEventListener('click', () => {
+        const name = inputNewStaff.value.trim();
+        if (!name) return;
+        if (!staffList.includes(name)) {
+          staffList.push(name); lastStaff = name; saveState(); renderStaffDropdowns(); renderStaffManageList();
+        }
+        inputNewStaff.value = '';
+      });
+
+      btnCloseEdit.addEventListener('click', () => modalEdit.classList.add('hidden'));
+      btnSaveEdit.addEventListener('click', () => {
+        const idx = entries.findIndex(e => e.id === editingId);
+        if (idx !== -1) {
+          const newAmt = parseFloat(editAmount.value);
+          if (!isNaN(newAmt) && newAmt > 0) {
+            entries[idx].amount = newAmt;
+            entries[idx].mode = editMode.value;
+            entries[idx].time = editTime.value.trim() || entries[idx].time;
+            entries[idx].staff = editStaff.value;
+            saveState(); updateTopSummary(); renderLogbook(); showToast('Entry updated');
+          }
+        }
+        modalEdit.classList.add('hidden');
+      });
+      btnDeleteEntry.addEventListener('click', () => {
+        entries = entries.filter(e => e.id !== editingId);
+        saveState(); updateTopSummary(); renderLogbook(); modalEdit.classList.add('hidden'); showToast('Entry deleted');
+      });
+
+      updateClock();
+      setInterval(updateClock, 1000);
+      renderStaffDropdowns();
+      updateTopSummary();
+      setMode('UPI / Paytm');
+    })();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
