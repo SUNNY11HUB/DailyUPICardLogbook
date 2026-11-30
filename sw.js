@@ -1,4 +1,4 @@
-const CACHE_NAME = 'payment-logbook-v1';
+const CACHE_NAME = 'payment-logbook-v3';
 const ASSETS = [
   './',
   './index.html',
