@@ -11,14 +11,52 @@
   <link rel="manifest" href="manifest.json">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      overflow-x: hidden;
-      background-color: #e2e8f0;
-      
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; width: 100%; overflow-x: hidden; background-color: #e2e8f0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; }
+  </style>
+</head>
+<body>
+  <div id="app" class="max-w-[430px] w-full mx-auto min-h-[100dvh] bg-slate-50 text-slate-900 flex flex-col shadow-xl overflow-x-hidden">
+    <header class="bg-slate-900 text-white px-3.5 py-2.5 flex items-center justify-between shrink-0">
+      <div class="min-w-0">
+        <div id="live-date" class="text-sm font-bold leading-tight truncate"></div>
+        <div class="text-[11px] text-slate-400 leading-tight">Digital Payment Register</div>
+      </div>
+      <button id="btn-open-staff" type="button" class="bg-indigo-600 active:bg-indigo-700 text-white text-xs font-semibold px-3 py-1.5 rounded-full flex items-center gap-1.5 shrink-0 shadow-sm">
+        <span>👤</span><span>Staff</span>
+      </button>
+    </header>
+
+    <nav class="grid grid-cols-2 bg-white border-b border-slate-200 shrink-0">
+      <button id="tab-entry" type="button" class="py-1.5 px-2 text-xs font-bold text-indigo-700 border-b-2 border-indigo-600 bg-indigo-50/40 text-center truncate">पेमेंट दर्ज करें (Entry)</button>
+      <button id="tab-logbook" type="button" class="py-1.5 px-2 text-xs font-semibold text-slate-500 border-b-2 border-transparent text-center flex items-center justify-center gap-1.5 truncate">
+        <span>Payment Logbook</span>
+        <span id="today-badge" class="bg-slate-200 text-slate-700 text-[10px] font-bold px-1.5 py-0.2 rounded-full">0</span>
+      </button>
+    </nav>
+
+    <main id="view-entry" class="flex-1 flex flex-col p-3 gap-2.5">
+      <div class="bg-white border border-slate-200 rounded-xl px-3 py-2 flex items-center justify-between gap-2 shadow-xs">
+        <div class="flex items-center gap-1.5 min-w-0 flex-1">
+          <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider shrink-0">STAFF:</span>
+          <select id="select-staff" class="bg-slate-100 border border-slate-200 text-slate-800 text-xs font-bold rounded-lg px-2 py-1 min-w-0 max-w-[155px] truncate focus:outline-none focus:border-indigo-500"></select>
+        </div>
+        <div id="live-clock" class="bg-slate-900 text-emerald-400 font-mono text-xs font-bold px-2.5 py-1 rounded-lg shrink-0 tracking-wide">--:-- AM</div>
+      </div>
+
+      <div class="mt-auto flex flex-col gap-2.5">
+        <div class="bg-white border border-slate-200 rounded-2xl p-3 shadow-xs">
+          <label for="input-amount" class="block text-xs font-bold text-slate-600 mb-1.5">प्राप्त राशि (₹)</label>
+          <div class="flex items-stretch gap-2">
+            <div class="flex-1 h-[62px] flex items-center border-2 border-indigo-500 rounded-xl px-3 bg-slate-50/60 focus-within:bg-white focus-within:ring-2 focus-within:ring-indigo-200 min-w-0">
+              <span class="text-2xl font-extrabold text-slate-500 mr-1.5 select-none">₹</span>
+              <input id="input-amount" type="number" inputmode="decimal" placeholder="0" class="w-full bg-transparent text-3xl font-extrabold text-slate-900 focus:outline-none min-w-0" />
+            </div>
+            <button id="btn-quick-submit" type="button" aria-label="Submit Payment" class="w-[62px] h-[62px] shrink-0 bg-emerald-600 active:bg-emerald-700 text-white rounded-xl flex items-center justify-center text-3xl font-black shadow-sm transition-transform active:scale-95">✓</button>
+          </div>
+          <div class="grid grid-cols-5 gap-1.5 mt-2.5">
+            <button type="button" data-add="100" class="quick-add bg-slate-100 active:bg-slate-200 border border-slate-200 text-slate-800 font-bold text-xs py-2 rounded-lg">+100</button>
+            <button type="button" data-add="200" class="quick-add bg-slate-100 active:bg-slate-200 border border-slate-200 text-slate-800 font-bold text-xs py-2 rounded-lg">+200</button>
+            <button type="button" data-add="500" class="quick-add bg-slate-100 active:bg-slate-200 border border-slate-200 text-slate-800 font-bold text-xs py-2 rounded-lg">+500</
