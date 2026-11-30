@@ -2,7 +2,7 @@
   "name": "Payment Logbook",
   "short_name": "PayLogbook",
   "description": "Mobile-first Digital UPI & Card Payment Register",
-  "start_url": "./index.html",
+  "start_url": "./index.html?app=2",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
@@ -10,10 +10,16 @@
   "theme_color": "#0f172a",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/2830/2830284.png",
+      "src": "./icon-v2.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "./icon-v2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
